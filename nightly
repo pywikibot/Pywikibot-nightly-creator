@@ -89,4 +89,10 @@ chmod 755 public_html.new
 
 echo Step 9: Do the magic switcharoo
 mv public_html public_html.old
-mv public_html.new public_html
+if mv public_html.new public_html; then
+    echo "Published successfully"
+else
+    echo "Publishing failed; restoring previous release" >&2
+    mv public_html.old public_html
+    exit 1
+fi
